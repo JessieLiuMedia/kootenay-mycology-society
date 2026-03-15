@@ -391,3 +391,4 @@ For issues or questions:
 ## License
 
 Built for the Kootenay Mycological Society - Nelson, BC
+# kootenay-mycology-society
