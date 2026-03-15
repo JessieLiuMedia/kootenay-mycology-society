@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kootenay Mycological Society</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    [data-page] { display: none; }
+    [data-page].active { display: block; }
+    .hero-gradient { background: linear-gradient(135deg, #065f46 0%, #047857 100%); }
+    .fade-in { animation: fadeIn 0.3s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .card-hover { transition: transform 0.2s, box-shadow 0.2s; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body class="bg-amber-50">
+  <!-- Navigation -->
+  <nav class="bg-green-900 text-amber-50 sticky top-0 z-40 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="navigate('home')">
+        <span class="text-2xl">🍄</span>
+        <span class="font-bold text-xl hidden sm:inline">Kootenay Myco</span>
+      </div>
+      <div class="hidden md:flex gap-6">
+        <a onclick="navigate('home')" class="hover:text-amber-300 cursor-pointer">Home</a>
+        <a onclick="navigate('festival')" class="hover:text-amber-300 cursor-pointer">Festival</a>
+        <a onclick="navigate('events')" class="hover:text-amber-300 cursor-pointer">Events</a>
+        <a onclick="navigate('members')" class="hover:text-amber-300 cursor-pointer">Members</a>
+        <a onclick="navigate('gallery')" class="hover:text-amber-300 cursor-pointer">Gallery</a>
+        <a onclick="navigate('resources')" class="hover:text-amber-300 cursor-pointer">Resources</a>
+        <a onclick="navigate('contact')" class="hover:text-amber-300 cursor-pointer">Contact</a>
+      </div>
+      <button onclick="showAdminLogin()" class="bg-amber-600 hover:bg-amber-700 px-4 py-2 rounded">Admin</button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div data-page="home" class="active fade-in">
+    <div class="hero-gradient text-amber-50 py-16">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <h1 class="text-5xl font-bold mb-4">🍄 Kootenay Mycological Society</h1>
+        <p class="text-xl mb-8">Explore the fascinating world of fungi with our community</p>
+        <button onclick="navigate('festival')" class="bg-amber-600 hover:bg-amber-700 px-8 py-3 rounded-lg text-lg font-semibold">Explore Festival</button>
+      </div>
+    </div>
+
+    <!-- Announcements -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <h2 class="text-3xl font-bold mb-6 text-green-900">Latest Announcements</h2>
+      <div id="announcements-list" class="grid gap-4">
+        <div class="bg-white p-6 rounded-lg shadow">Loading announcements...</div>
+      </div>
+    </div>
+
+    <!-- Upcoming Events Preview -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <h2 class="text-3xl font-bold mb-6 text-green-900">Upcoming Events</h2>
+      <div id="events-preview" class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow">Loading events...</div>
+      </div>
+    </div>
+
+    <!-- Newsletter Signup -->
+    <div class="bg-green-800 text-amber-50 py-12 my-8">
+      <div class="max-w-2xl mx-auto px-4">
+        <h3 class="text-3xl font-bold mb-4 text-center">Stay Updated</h3>
+        <p class="text-center mb-6">Subscribe to our newsletter for festival updates and mushroom tips</p>
+        <form onsubmit="handleNewsletterSignup(event)" class="flex gap-2">
+          <input type="email" placeholder="Your email" required class="flex-1 px-4 py-3 rounded text-green-900" id="newsletter-email">
+          <input type="text" placeholder="Your name (optional)" class="px-4 py-3 rounded text-green-900">
+          <button type="submit" class="bg-amber-600 hover:bg-amber-700 px-6 py-3 rounded font-semibold">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FESTIVAL PAGE -->
+  <div data-page="festival" class="fade-in">
+    <div class="hero-gradient text-amber-50 py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-4xl font-bold mb-4">🎉 Kootenay Summer Mushroom Festival</h1>
+        <p class="text-lg">The premier event for mushroom enthusiasts in the Kootenay region</p>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div id="festival-content" class="prose max-w-none">
+        <p>Loading festival details...</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 mt-12">
+        <div class="bg-white p-8 rounded-lg shadow">
+          <h3 class="text-2xl font-bold mb-4 text-green-900">📍 Location & Dates</h3>
+          <p class="text-gray-700 mb-2" id="festival-dates">Loading...</p>
+          <p class="text-gray-700" id="festival-location">Loading...</p>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow">
+          <h3 class="text-2xl font-bold mb-4 text-green-900">🎫 Registration</h3>
+          <p class="text-gray-700 mb-4">Join us for an unforgettable day celebrating mushrooms!</p>
+          <button class="bg-amber-600 hover:bg-amber-700 px-6 py-3 rounded text-white font-semibold">Register Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENTS PAGE -->
+  <div data-page="events" class="fade-in">
+    <div class="hero-gradient text-amber-50 py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-4xl font-bold">📅 Events Calendar</h1>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div id="events-full" class="grid gap-6">
+        <div class="bg-white p-6 rounded-lg shadow">Loading events...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMBERS PAGE -->
+  <div data-page="members" class="fade-in">
+    <div class="hero-gradient text-amber-50 py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-4xl font-bold">👥 Our Members</h1>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div id="members-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow">Loading members...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY PAGE -->
+  <div data-page="gallery" class="fade-in">
+    <div class="hero-gradient text-amber-50 py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-4xl font-bold">📸 Gallery</h1>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="mb-6 flex gap-2" id="gallery-filters">
+        <button onclick="filterGallery('all')" class="bg-green-900 text-white px-4 py-2 rounded">All</button>
+      </div>
+      <div id="gallery-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow">Loading gallery...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESOURCES PAGE -->
+  <div data-page="resources" class="fade-in">
+    <div class="hero-gradient text-amber-50 py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-4xl font-bold">📚 Educational Resources</h1>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="mb-6" id="resources-filters">
+        <button onclick="filterResources('all')" class="bg-green-900 text-white px-4 py-2 rounded">All Resources</button>
+      </div>
+      <div id="resources-list" class="grid gap-6">
+        <div class="bg-white p-6 rounded-lg shadow">Loading resources...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div data-page="contact" class="fade-in">
+    <div class="hero-gradient text-amber-50 py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-4xl font-bold">📬 Contact Us</h1>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h2 class="text-2xl font-bold mb-6 text-green-900">Send us a message</h2>
+          <form onsubmit="handleContactSubmit(event)">
+            <input type="text" placeholder="Your Name" required class="w-full px-4 py-3 mb-4 border border-gray-300 rounded">
+            <input type="email" placeholder="Your Email" required class="w-full px-4 py-3 mb-4 border border-gray-300 rounded">
+            <input type="text" placeholder="Subject" required class="w-full px-4 py-3 mb-4 border border-gray-300 rounded">
+            <textarea placeholder="Message" required rows="5" class="w-full px-4 py-3 mb-4 border border-gray-300 rounded"></textarea>
+            <button type="submit" class="bg-amber-600 hover:bg-amber-700 px-6 py-3 rounded text-white font-semibold">Send Message</button>
+          </form>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow">
+          <h2 class="text-2xl font-bold mb-6 text-green-900">Contact Information</h2>
+          <p class="text-gray-700 mb-4">📧 Email: info@kootenay-myco.ca</p>
+          <p class="text-gray-700 mb-4">📍 Nelson, British Columbia</p>
+          <p class="text-gray-700">Get involved with our community and stay updated on all events!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div data-page="admin" class="fade-in">
+    <div class="flex h-screen bg-gray-100">
+      <!-- Sidebar -->
+      <div class="w-64 bg-green-900 text-amber-50 overflow-y-auto">
+        <div class="p-6 border-b border-green-800">
+          <h2 class="text-2xl font-bold">🍄 Admin Panel</h2>
+        </div>
+        <nav class="p-4 space-y-2">
+          <a onclick="showAdminPage('dashboard')" class="block px-4 py-2 rounded hover:bg-green-800 cursor-pointer">📊 Dashboard</a>
+          <a onclick="showAdminPage('events')" class="block px-4 py-2 rounded hover:bg-green-800 cursor-pointer">📅 Events</a>
+          <a onclick="showAdminPage('pages')" class="block px-4 py-2 rounded hover:bg-green-800 cursor-pointer">📄 Pages</a>
+          <a onclick="showAdminPage('members')" class="block px-4 py-2 rounded hover:bg-green-800 cursor-pointer">👥 Members</a>
+          <a onclick="showAdminPage('gallery')" class="block px-4 py-2 rounded hover:bg-green-800 cursor-pointer">📸 Gallery</a>
+          <a onclick="showAdminPage('announcements')" class="block px-4 py-2 rounded hover:bg-green-800 cursor-pointer">📢 Announcements</a>
+          <a onclick="showAdminPage('resources')" class="block px-4 py-2 rounded hover:bg-green-800 cursor-pointer">📚 Resources</a>
+          <a onclick="showAdminPage('messages')" class="block px-4 py-2 rounded hover:bg-green-800 cursor-pointer">💬 Messages</a>
+          <hr class="border-green-700 my-4">
+          <a onclick="logoutAdmin()" class="block px-4 py-2 rounded hover:bg-red-800 cursor-pointer text-red-200">🚪 Logout</a>
+        </nav>
+      </div>
+
+      <!-- Main Content -->
+      <div class="flex-1 overflow-auto">
+        <!-- Dashboard -->
+        <div id="admin-dashboard" class="p-8">
+          <h1 class="text-3xl font-bold mb-8 text-green-900">Dashboard</h1>
+          <div class="grid md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow">
+              <div class="text-3xl font-bold text-green-900" id="stat-events">-</div>
+              <div class="text-gray-600">Total Events</div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+              <div class="text-3xl font-bold text-green-900" id="stat-members">-</div>
+              <div class="text-gray-600">Members</div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+              <div class="text-3xl font-bold text-green-900" id="stat-subscribers">-</div>
+              <div class="text-gray-600">Subscribers</div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+              <div class="text-3xl font-bold text-amber-600" id="stat-messages">-</div>
+              <div class="text-gray-600">New Messages</div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-lg shadow">
+            <h2 class="text-xl font-bold mb-4 text-green-900">Recent Messages</h2>
+            <div id="recent-messages" class="space-y-4">
+              <p class="text-gray-600">Loading messages...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Events Management -->
+        <div id="admin-events" class="p-8 hidden">
+          <h1 class="text-3xl font-bold mb-8 text-green-900">Manage Events</h1>
+          <button onclick="showEventForm()" class="bg-green-900 text-white px-6 py-3 rounded mb-6">+ New Event</button>
+          <div id="events-table" class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="w-full">
+              <thead class="bg-green-900 text-white">
+                <tr>
+                  <th class="px-6 py-3 text-left">Title</th>
+                  <th class="px-6 py-3 text-left">Date</th>
+                  <th class="px-6 py-3 text-left">Location</th>
+                  <th class="px-6 py-3 text-left">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="events-tbody">
+                <tr><td colspan="4" class="px-6 py-4 text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Members Management -->
+        <div id="admin-members" class="p-8 hidden">
+          <h1 class="text-3xl font-bold mb-8 text-green-900">Manage Members</h1>
+          <button onclick="showMemberForm()" class="bg-green-900 text-white px-6 py-3 rounded mb-6">+ New Member</button>
+          <div id="members-table" class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="w-full">
+              <thead class="bg-green-900 text-white">
+                <tr>
+                  <th class="px-6 py-3 text-left">Name</th>
+                  <th class="px-6 py-3 text-left">Role</th>
+                  <th class="px-6 py-3 text-left">Email</th>
+                  <th class="px-6 py-3 text-left">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="members-tbody">
+                <tr><td colspan="4" class="px-6 py-4 text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Gallery Management -->
+        <div id="admin-gallery" class="p-8 hidden">
+          <h1 class="text-3xl font-bold mb-8 text-green-900">Manage Gallery</h1>
+          <div class="mb-6">
+            <label class="block text-sm font-semibold mb-2">Upload Image</label>
+            <input type="file" id="gallery-upload" accept="image/*" class="px-4 py-2 border border-gray-300 rounded">
+            <input type="text" placeholder="Image title" id="gallery-title" class="px-4 py-2 border border-gray-300 rounded mt-2 w-full">
+            <input type="text" placeholder="Category" id="gallery-category" class="px-4 py-2 border border-gray-300 rounded mt-2 w-full">
+            <button onclick="uploadGalleryImage()" class="bg-green-900 text-white px-6 py-3 rounded mt-2">Upload</button>
+          </div>
+          <div id="gallery-table" class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="w-full">
+              <thead class="bg-green-900 text-white">
+                <tr>
+                  <th class="px-6 py-3 text-left">Title</th>
+                  <th class="px-6 py-3 text-left">Category</th>
+                  <th class="px-6 py-3 text-left">Uploaded</th>
+                  <th class="px-6 py-3 text-left">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="gallery-tbody">
+                <tr><td colspan="4" class="px-6 py-4 text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Announcements Management -->
+        <div id="admin-announcements" class="p-8 hidden">
+          <h1 class="text-3xl font-bold mb-8 text-green-900">Manage Announcements</h1>
+          <button onclick="showAnnouncementForm()" class="bg-green-900 text-white px-6 py-3 rounded mb-6">+ New Announcement</button>
+          <div id="announcements-table" class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="w-full">
+              <thead class="bg-green-900 text-white">
+                <tr>
+                  <th class="px-6 py-3 text-left">Title</th>
+                  <th class="px-6 py-3 text-left">Importance</th>
+                  <th class="px-6 py-3 text-left">Created</th>
+                  <th class="px-6 py-3 text-left">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="announcements-tbody">
+                <tr><td colspan="4" class="px-6 py-4 text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Resources Management -->
+        <div id="admin-resources" class="p-8 hidden">
+          <h1 class="text-3xl font-bold mb-8 text-green-900">Manage Resources</h1>
+          <button onclick="showResourceForm()" class="bg-green-900 text-white px-6 py-3 rounded mb-6">+ New Resource</button>
+          <div id="resources-table" class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="w-full">
+              <thead class="bg-green-900 text-white">
+                <tr>
+                  <th class="px-6 py-3 text-left">Title</th>
+                  <th class="px-6 py-3 text-left">Category</th>
+                  <th class="px-6 py-3 text-left">Type</th>
+                  <th class="px-6 py-3 text-left">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="resources-tbody">
+                <tr><td colspan="4" class="px-6 py-4 text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Messages Management -->
+        <div id="admin-messages" class="p-8 hidden">
+          <h1 class="text-3xl font-bold mb-8 text-green-900">Contact Messages</h1>
+          <div id="messages-list" class="space-y-4">
+            <p class="text-gray-600">Loading messages...</p>
+          </div>
+        </div>
+
+        <!-- Pages Management -->
+        <div id="admin-pages" class="p-8 hidden">
+          <h1 class="text-3xl font-bold mb-8 text-green-900">Manage Pages</h1>
+          <button onclick="showPageForm()" class="bg-green-900 text-white px-6 py-3 rounded mb-6">+ New Page</button>
+          <div id="pages-table" class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="w-full">
+              <thead class="bg-green-900 text-white">
+                <tr>
+                  <th class="px-6 py-3 text-left">Title</th>
+                  <th class="px-6 py-3 text-left">Slug</th>
+                  <th class="px-6 py-3 text-left">Published</th>
+                  <th class="px-6 py-3 text-left">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="pages-tbody">
+                <tr><td colspan="4" class="px-6 py-4 text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-8 rounded-lg shadow-lg max-w-md w-full mx-4">
+      <h2 class="text-2xl font-bold mb-6 text-green-900">Admin Login</h2>
+      <form onsubmit="handleAdminLogin(event)">
+        <input type="email" placeholder="Email" required class="w-full px-4 py-3 mb-4 border border-gray-300 rounded" id="admin-email">
+        <input type="password" placeholder="Password" required class="w-full px-4 py-3 mb-6 border border-gray-300 rounded" id="admin-password">
+        <button type="submit" class="w-full bg-green-900 hover:bg-green-800 text-white py-3 rounded font-semibold">Login</button>
+      </form>
+      <button onclick="closeAdminLogin()" class="w-full mt-3 text-gray-600 hover:text-gray-900">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    // Global state
+    let currentPage = 'home';
+    let adminToken = localStorage.getItem('adminToken');
+    const API_BASE = '';
+
+    // Initialize app
+    document.addEventListener('DOMContentLoaded', () => {
+      loadHome();
+      if (window.location.hash === '#admin' || window.location.search.includes('admin')) {
+        if (adminToken) navigate('admin');
+        else showAdminLogin();
+      }
+    });
+
+    // Navigation
+    function navigate(page) {
+      document.querySelectorAll('[data-page]').forEach(el => el.classList.remove('active'));
+      document.querySelector(`[data-page="${page}"]`).classList.add('active');
+      currentPage = page;
+      
+      if (page === 'home') loadHome();
+      else if (page === 'festival') loadFestival();
+      else if (page === 'events') loadEventsFull();
+      else if (page === 'members') loadMembers();
+      else if (page === 'gallery') loadGallery();
+      else if (page === 'resources') loadResources();
+      else if (page === 'admin') {
+        loadAdminDashboard();
+        showAdminPage('dashboard');
+      }
+      
+      window.scrollTo(0, 0);
+    }
+
+    // PUBLIC PAGE LOADERS
+
+    function loadHome() {
+      fetch(`${API_BASE}/api/announcements`)
+        .then(r => r.json())
+        .then(announcements => {
+          document.getElementById('announcements-list').innerHTML = announcements.map(a => `
+            <div class="bg-white p-6 rounded-lg shadow border-l-4 border-amber-600">
+              <div class="flex items-start gap-4">
+                <span class="text-3xl">${a.icon || '📢'}</span>
+                <div>
+                  <h3 class="font-bold text-lg text-green-900">${a.title}</h3>
+                  <p class="text-gray-700">${a.content}</p>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        });
+
+      fetch(`${API_BASE}/api/events`)
+        .then(r => r.json())
+        .then(events => {
+          document.getElementById('events-preview').innerHTML = events.slice(0, 3).map(e => `
+            <div class="bg-white p-6 rounded-lg shadow card-hover cursor-pointer" onclick="navigate('events')">
+              <h3 class="font-bold text-lg text-green-900">${e.title}</h3>
+              <p class="text-gray-600 text-sm mt-2">${e.start_date}</p>
+              <p class="text-gray-700 mt-3">${e.location}</p>
+            </div>
+          `).join('');
+        });
+    }
+
+    function loadFestival() {
+      fetch(`${API_BASE}/api/pages/festival`)
+        .then(r => r.json())
+        .then(page => {
+          document.getElementById('festival-content').innerHTML = page.content;
+        });
+
+      fetch(`${API_BASE}/api/events`)
+        .then(r => r.json())
+        .then(events => {
+          const festival = events.find(e => e.event_type === 'festival');
+          if (festival) {
+            document.getElementById('festival-dates').textContent = `${festival.start_date} at ${festival.start_time || '9:00 AM'}`;
+            document.getElementById('festival-location').textContent = `${festival.location}, ${festival.address}, ${festival.city}, ${festival.province}`;
+          }
+        });
+    }
+
+    function loadEventsFull() {
+      fetch(`${API_BASE}/api/events`)
+        .then(r => r.json())
+        .then(events => {
+          document.getElementById('events-full').innerHTML = events.map(e => `
+            <div class="bg-white p-6 rounded-lg shadow">
+              <h3 class="font-bold text-xl text-green-900 mb-2">${e.title}</h3>
+              <p class="text-gray-600 mb-2">${e.start_date} at ${e.start_time || 'TBA'}</p>
+              <p class="text-gray-700 mb-4">${e.description || ''}</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm bg-amber-100 text-amber-800 px-3 py-1 rounded">${e.event_type || 'Event'}</span>
+                <a href="${e.registration_url || '#'}" class="text-green-900 font-semibold hover:text-green-700">Register →</a>
+              </div>
+            </div>
+          `).join('');
+        });
+    }
+
+    function loadMembers() {
+      fetch(`${API_BASE}/api/members`)
+        .then(r => r.json())
+        .then(members => {
+          document.getElementById('members-list').innerHTML = members.map(m => `
+            <div class="bg-white p-6 rounded-lg shadow">
+              <div class="text-4xl mb-2">${m.avatar_path || '👤'}</div>
+              <h3 class="font-bold text-lg text-green-900">${m.name}</h3>
+              <p class="text-amber-700 font-semibold text-sm mb-2">${m.role || 'Member'}</p>
+              <p class="text-gray-700 text-sm">${m.bio || ''}</p>
+            </div>
+          `).join('');
+        });
+    }
+
+    function loadGallery() {
+      fetch(`${API_BASE}/api/gallery`)
+        .then(r => r.json())
+        .then(images => {
+          document.getElementById('gallery-grid').innerHTML = images.map(img => `
+            <div class="bg-white rounded-lg shadow overflow-hidden card-hover">
+              <img src="${img.image_path}" class="w-full h-64 object-cover" alt="${img.title}">
+              <div class="p-4">
+                <h3 class="font-bold text-green-900">${img.title || 'Gallery Image'}</h3>
+                <p class="text-gray-600 text-sm">${img.category || ''}</p>
+              </div>
+            </div>
+          `).join('');
+        });
+
+      fetch(`${API_BASE}/api/gallery`)
+        .then(r => r.json())
+        .then(images => {
+          const categories = [...new Set(images.map(i => i.category).filter(Boolean))];
+          const filters = document.getElementById('gallery-filters');
+          filters.innerHTML = '<button onclick="filterGallery(\'all\')" class="bg-green-900 text-white px-4 py-2 rounded">All</button>';
+          categories.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.textContent = cat;
+            btn.onclick = () => filterGallery(cat);
+            btn.className = 'bg-gray-300 text-gray-900 px-4 py-2 rounded hover:bg-green-900 hover:text-white';
+            filters.appendChild(btn);
+          });
+        });
+    }
+
+    function filterGallery(category) {
+      const url = category === 'all' ? `${API_BASE}/api/gallery` : `${API_BASE}/api/gallery?category=${category}`;
+      fetch(url)
+        .then(r => r.json())
+        .then(images => {
+          document.getElementById('gallery-grid').innerHTML = images.map(img => `
+            <div class="bg-white rounded-lg shadow overflow-hidden card-hover">
+              <img src="${img.image_path}" class="w-full h-64 object-cover" alt="${img.title}">
+              <div class="p-4">
+                <h3 class="font-bold text-green-900">${img.title || 'Gallery Image'}</h3>
+              </div>
+            </div>
+          `).join('');
+        });
+    }
+
+    function loadResources() {
+      fetch(`${API_BASE}/api/resources`)
+        .then(r => r.json())
+        .then(resources => {
+          document.getElementById('resources-list').innerHTML = resources.map(r => `
+            <div class="bg-white p-6 rounded-lg shadow">
+              <h3 class="font-bold text-lg text-green-900 mb-2">${r.title}</h3>
+              <p class="text-gray-700 mb-3">${r.description || ''}</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm bg-green-100 text-green-800 px-3 py-1 rounded">${r.category || 'General'}</span>
+                <a href="${r.url}" target="_blank" class="text-amber-600 font-semibold hover:text-amber-700">Learn More →</a>
+              </div>
+            </div>
+          `).join('');
+        });
+
+      fetch(`${API_BASE}/api/resources`)
+        .then(r => r.json())
+        .then(resources => {
+          const categories = [...new Set(resources.map(r => r.category).filter(Boolean))];
+          const filters = document.getElementById('resources-filters');
+          filters.innerHTML = '<button onclick="filterResources(\'all\')" class="bg-green-900 text-white px-4 py-2 rounded">All Resources</button>';
+          categories.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.textContent = cat;
+            btn.onclick = () => filterResources(cat);
+            btn.className = 'bg-gray-300 text-gray-900 px-4 py-2 rounded hover:bg-green-900 hover:text-white';
+            filters.appendChild(btn);
+          });
+        });
+    }
+
+    function filterResources(category) {
+      const url = category === 'all' ? `${API_BASE}/api/resources` : `${API_BASE}/api/resources?category=${category}`;
+      fetch(url)
+        .then(r => r.json())
+        .then(resources => {
+          document.getElementById('resources-list').innerHTML = resources.map(r => `
+            <div class="bg-white p-6 rounded-lg shadow">
+              <h3 class="font-bold text-lg text-green-900 mb-2">${r.title}</h3>
+              <p class="text-gray-700 mb-3">${r.description || ''}</p>
+              <a href="${r.url}" target="_blank" class="text-amber-600 font-semibold hover:text-amber-700">Learn More →</a>
+            </div>
+          `).join('');
+        });
+    }
+
+    // FORM HANDLERS
+
+    function handleNewsletterSignup(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value;
+      const name = e.target.querySelector('input[type="text"]').value;
+      
+      fetch(`${API_BASE}/api/subscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name })
+      })
+      .then(r => r.json())
+      .then(data => {
+        alert('Thanks for subscribing!');
+        e.target.reset();
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const form = new FormData(e.target);
+      const data = Object.fromEntries(form);
+      
+      fetch(`${API_BASE}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: e.target.querySelector('input[type="text"]').value,
+          email: e.target.querySelector('input[type="email"]').value,
+          subject: e.target.querySelector('input[placeholder="Subject"]').value,
+          message: e.target.querySelector('textarea').value
+        })
+      })
+      .then(r => r.json())
+      .then(data => {
+        alert('Message sent successfully!');
+        e.target.reset();
+      });
+    }
+
+    // ADMIN FUNCTIONS
+
+    function showAdminLogin() {
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+    }
+
+    function closeAdminLogin() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value;
+      const password = document.getElementById('admin-password').value;
+
+      fetch(`${API_BASE}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.error) {
+          alert('Login failed: ' + data.error);
+        } else {
+          localStorage.setItem('adminToken', data.token);
+          adminToken = data.token;
+          closeAdminLogin();
+          navigate('admin');
+        }
+      });
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem('adminToken');
+      adminToken = null;
+      navigate('home');
+    }
+
+    function loadAdminDashboard() {
+      fetch(`${API_BASE}/api/admin/dashboard`, {
+        headers: { 'Authorization': `Bearer ${adminToken}` }
+      })
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('stat-events').textContent = data.stats.events;
+        document.getElementById('stat-members').textContent = data.stats.members;
+        document.getElementById('stat-subscribers').textContent = data.stats.subscribers;
+        document.getElementById('stat-messages').textContent = data.stats.newMessages;
+        document.getElementById('recent-messages').innerHTML = data.recentMessages.map(m => `
+          <div class="border-l-4 border-amber-600 p-4 bg-amber-50">
+            <p class="font-semibold text-green-900">${m.name}</p>
+            <p class="text-sm text-gray-600">${m.subject}</p>
+            <p class="text-sm mt-1">${m.message.substring(0, 50)}...</p>
+          </div>
+        `).join('');
+      });
+
+      loadAdminEvents();
+      loadAdminMembers();
+    }
+
+    function showAdminPage(page) {
+      document.querySelectorAll('[id^="admin-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`admin-${page}`).classList.remove('hidden');
+      
+      if (page === 'events') loadAdminEvents();
+      else if (page === 'members') loadAdminMembers();
+      else if (page === 'gallery') loadAdminGallery();
+      else if (page === 'announcements') loadAdminAnnouncements();
+      else if (page === 'resources') loadAdminResources();
+      else if (page === 'messages') loadAdminMessages();
+      else if (page === 'pages') loadAdminPages();
+    }
+
+    function loadAdminEvents() {
+      fetch(`${API_BASE}/api/admin/events`, {
+        headers: { 'Authorization': `Bearer ${adminToken}` }
+      })
+      .then(r => r.json())
+      .then(events => {
+        document.getElementById('events-tbody').innerHTML = events.map(e => `
+          <tr class="border-b hover:bg-gray-50">
+            <td class="px-6 py-4">${e.title}</td>
+            <td class="px-6 py-4">${e.start_date}</td>
+            <td class="px-6 py-4">${e.location}</td>
+            <td class="px-6 py-4">
+              <button onclick="deleteEvent(${e.id})" class="text-red-600 hover:text-red-900 font-semibold">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      });
+    }
+
+    function loadAdminMembers() {
+      fetch(`${API_BASE}/api/admin/members`, {
+        headers: { 'Authorization': `Bearer ${adminToken}` }
+      })
+      .then(r => r.json())
+      .then(members => {
+        document.getElementById('members-tbody').innerHTML = members.map(m => `
+          <tr class="border-b hover:bg-gray-50">
+            <td class="px-6 py-4">${m.name}</td>
+            <td class="px-6 py-4">${m.role}</td>
+            <td class="px-6 py-4">${m.email || '-'}</td>
+            <td class="px-6 py-4">
+              <button onclick="deleteMember(${m.id})" class="text-red-600 hover:text-red-900 font-semibold">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      });
+    }
+
+    function loadAdminGallery() {
+      fetch(`${API_BASE}/api/admin/gallery`, {
+        headers: { 'Authorization': `Bearer ${adminToken}` }
+      })
+      .then(r => r.json())
+      .then(images => {
+        document.getElementById('gallery-tbody').innerHTML = images.map(img => `
+          <tr class="border-b hover:bg-gray-50">
+            <td class="px-6 py-4">${img.title || 'Untitled'}</td>
+            <td class="px-6 py-4">${img.category || '-'}</td>
+            <td class="px-6 py-4">${new Date(img.uploaded_at).toLocaleDateString()}</td>
+            <td class="px-6 py-4">
+              <button onclick="deleteGalleryImage(${img.id})" class="text-red-600 hover:text-red-900 font-semibold">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      });
+    }
+
+    function loadAdminAnnouncements() {
+      fetch(`${API_BASE}/api/admin/announcements`, {
+        headers: { 'Authorization': `Bearer ${adminToken}` }
+      })
+      .then(r => r.json())
+      .then(announcements => {
+        document.getElementById('announcements-tbody').innerHTML = announcements.map(a => `
+          <tr class="border-b hover:bg-gray-50">
+            <td class="px-6 py-4">${a.title}</td>
+            <td class="px-6 py-4"><span class="px-2 py-1 rounded text-sm ${a.importance === 'important' ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}">${a.importance}</span></td>
+            <td class="px-6 py-4">${new Date(a.published_at).toLocaleDateString()}</td>
+            <td class="px-6 py-4">
+              <button onclick="deleteAnnouncement(${a.id})" class="text-red-600 hover:text-red-900 font-semibold">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      });
+    }
+
+    function loadAdminResources() {
+      fetch(`${API_BASE}/api/admin/resources`, {
+        headers: { 'Authorization': `Bearer ${adminToken}` }
+      })
+      .then(r => r.json())
+      .then(resources => {
+        document.getElementById('resources-tbody').innerHTML = resources.map(r => `
+          <tr class="border-b hover:bg-gray-50">
+            <td class="px-6 py-4">${r.title}</td>
+            <td class="px-6 py-4">${r.category || '-'}</td>
+            <td class="px-6 py-4">${r.resource_type || '-'}</td>
+            <td class="px-6 py-4">
+              <button onclick="deleteResource(${r.id})" class="text-red-600 hover:text-red-900 font-semibold">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      });
+    }
+
+    function loadAdminMessages() {
+      fetch(`${API_BASE}/api/admin/messages`, {
+        headers: { 'Authorization': `Bearer ${adminToken}` }
+      })
+      .then(r => r.json())
+      .then(messages => {
+        document.getElementById('messages-list').innerHTML = messages.map(m => `
+          <div class="bg-white p-6 rounded-lg shadow border-l-4 border-amber-600">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <p class="font-bold text-green-900">${m.name}</p>
+                <p class="text-sm text-gray-600">${m.email}</p>
+              </div>
+              <span class="text-xs px-2 py-1 rounded ${m.status === 'new' ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}">${m.status}</span>
+            </div>
+            <p class="font-semibold text-gray-900">${m.subject}</p>
+            <p class="text-gray-700 mt-2">${m.message}</p>
+          </div>
+        `).join('');
+      });
+    }
+
+    function loadAdminPages() {
+      fetch(`${API_BASE}/api/admin/pages`, {
+        headers: { 'Authorization': `Bearer ${adminToken}` }
+      })
+      .then(r => r.json())
+      .then(pages => {
+        document.getElementById('pages-tbody').innerHTML = pages.map(p => `
+          <tr class="border-b hover:bg-gray-50">
+            <td class="px-6 py-4">${p.title}</td>
+            <td class="px-6 py-4">${p.slug}</td>
+            <td class="px-6 py-4">${p.published ? '✅' : '❌'}</td>
+            <td class="px-6 py-4">
+              <button onclick="deletePage(${p.id})" class="text-red-600 hover:text-red-900 font-semibold">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      });
+    }
+
+    function uploadGalleryImage() {
+      const file = document.getElementById('gallery-upload').files[0];
+      if (!file) return alert('Select an image');
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      fetch(`${API_BASE}/api/admin/upload`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${adminToken}` },
+        body: formData
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) {
+          const title = document.getElementById('gallery-title').value;
+          const category = document.getElementById('gallery-category').value;
+          return fetch(`${API_BASE}/api/admin/gallery`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${adminToken}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, image_path: data.path, category })
+          });
+        }
+      })
+      .then(r => r.json())
+      .then(data => {
+        alert('Image uploaded!');
+        loadAdminGallery();
+      });
+    }
+
+    function deleteEvent(id) {
+      if (confirm('Delete this event?')) {
+        fetch(`${API_BASE}/api/admin/events/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        })
+        .then(r => r.json())
+        .then(data => {
+          loadAdminEvents();
+        });
+      }
+    }
+
+    function deleteMember(id) {
+      if (confirm('Delete this member?')) {
+        fetch(`${API_BASE}/api/admin/members/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        })
+        .then(r => r.json())
+        .then(data => {
+          loadAdminMembers();
+        });
+      }
+    }
+
+    function deleteGalleryImage(id) {
+      if (confirm('Delete this image?')) {
+        fetch(`${API_BASE}/api/admin/gallery/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        })
+        .then(r => r.json())
+        .then(data => {
+          loadAdminGallery();
+        });
+      }
+    }
+
+    function deleteAnnouncement(id) {
+      if (confirm('Delete this announcement?')) {
+        fetch(`${API_BASE}/api/admin/announcements/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        })
+        .then(r => r.json())
+        .then(data => {
+          loadAdminAnnouncements();
+        });
+      }
+    }
+
+    function deleteResource(id) {
+      if (confirm('Delete this resource?')) {
+        fetch(`${API_BASE}/api/admin/resources/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        })
+        .then(r => r.json())
+        .then(data => {
+          loadAdminResources();
+        });
+      }
+    }
+
+    function deletePage(id) {
+      if (confirm('Delete this page?')) {
+        fetch(`${API_BASE}/api/admin/pages/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        })
+        .then(r => r.json())
+        .then(data => {
+          loadAdminPages();
+        });
+      }
+    }
+
+    function showEventForm() {
+      alert('Event form coming soon - use API directly for now');
+    }
+
+    function showMemberForm() {
+      alert('Member form coming soon - use API directly for now');
+    }
+
+    function showAnnouncementForm() {
+      alert('Announcement form coming soon - use API directly for now');
+    }
+
+    function showResourceForm() {
+      alert('Resource form coming soon - use API directly for now');
+    }
+
+    function showPageForm() {
+      alert('Page form coming soon - use API directly for now');
+    }
+  </script>
+</body>
+</html>
